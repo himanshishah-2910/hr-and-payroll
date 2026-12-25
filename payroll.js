@@ -17,7 +17,7 @@ function calc(w,site,cfg){
   return{days,basic,leave,bonus,hra,conv,other,inc,gross,pf,pt,esic,adv,ded:pf+pt+esic+adv,net:gross-(pf+pt+esic+adv)};
 }
 // Reads the client's Excel layout: one sheet per site, headings in the row that starts with "SN".
-function parseBook(XLSX,wb){
+function parseBook(XLSX,wb,cfg={}){
   const out=[],warn=[];
   for(const site of wb.SheetNames){
     const ws=wb.Sheets[site];if(!ws['!ref'])continue;
@@ -38,7 +38,8 @@ function parseBook(XLSX,wb){
       rows['p'+String(n).padStart(3,'0')]=w;w._x=num(g(C.net));
     }
     for(const k of['staff','worker'])if(!Object.keys(rules[k]).length)rules[k]={P:1};
-    for(const w of Object.values(rows)){const c=calc(w,site,{sites:{[site]:rules}});gross+=c.gross;net+=c.net;if(Math.abs(c.net-w._x)<.01)ok++;else bad.push([w.n,w._x,c.net]);delete w._x}
+    const use={rates:cfg.rates,sites:{[site]:cfg.sites?.[site]||rules}};
+    for(const w of Object.values(rows)){const c=calc(w,site,use);gross+=c.gross;net+=c.net;if(Math.abs(c.net-w._x)<.01)ok++;else bad.push([w.n,w._x,c.net]);delete w._x}
     if(n)out.push({site,rows,rules,n,ok,bad,gross,net});
   }
   return{sites:out,warn};

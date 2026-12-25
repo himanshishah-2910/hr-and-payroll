@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HR & Payroll</title>
-<meta name="claude:search" content="HR and payroll system for contract labour across several sites. Import the monthly attendance Excel, mark attendance on a coloured grid, calculate wages with PF, ESIC and Professional Tax, approve payroll, and create payslips, bank, ECR and ESIC files. Navy top bar with seven coloured 3D tabs.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/hind.css">
 <style>
 :root{color-scheme:light;--ink:#16283A;--mut:#4F6376;--line:#DFE6ED;--bg:#EBEEF3;--c:#24528F;--d:#163559;--s:#E6EDF6}
 *{box-sizing:border-box;min-width:0}
@@ -61,13 +61,22 @@ td,th{padding:9px 8px;border-bottom:1px solid var(--line)}td small{display:block
 dialog{border:0;border-radius:14px;padding:0;width:min(780px,94vw);max-height:92vh;color:inherit;box-shadow:0 24px 60px #16283a80;border-top:6px solid var(--c)}dialog[open]{animation:lift .22s ease-out}dialog::backdrop{background:#16283a99}
 .dl{padding:20px 22px}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px 16px;margin:16px 0 20px}label{font-weight:600;font-size:14px;display:block}label input,label select{margin-top:4px;font-weight:500}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1B2B40;color:#fff;border-radius:10px;padding:12px 20px;font-weight:600;z-index:50;max-width:90vw}#toast:empty{display:none}
-.empty{text-align:center;padding:80px 16px}.empty p{margin:10px auto 22px;max-width:46ch;color:var(--mut)}.note{margin-top:14px;font-size:14px;color:var(--mut);max-width:90ch}
+.empty{text-align:center;padding:80px 16px}.empty p{margin:10px auto 22px;max-width:46ch;color:var(--mut)}#login{display:none;min-height:100vh;grid-template-columns:1.1fr 1fr;background:#fff}.out #login{display:grid}body:not(.in) .top,body:not(.in) .tabs,body:not(.in) .stage{display:none}
+.L{background:#1B2B40;display:grid;place-content:center;gap:44px;color:#fff;padding:50px 30px}.L h1{font-size:40px}.L p{color:#C4D1E0;font-size:18px;margin-top:10px}
+.bl{display:grid;grid-template-columns:repeat(3,132px);gap:22px 18px;transform:perspective(1100px) rotateX(24deg) rotateZ(-8deg)}
+.bl div{height:92px;border-radius:12px;background:var(--c);box-shadow:inset 0 2px 0 #fff5,0 13px 0 var(--d),0 26px 24px #0007;display:grid;place-items:center;align-content:center;gap:5px;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s}.bl div:hover{transform:translateY(-12px);box-shadow:inset 0 2px 0 #fff5,0 25px 0 var(--d),0 40px 30px #0007}.bl svg{width:30px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.R{display:grid;place-content:center;padding:30px 20px}.R form{width:min(400px,86vw)}.R h1{font-size:33px}.R label{margin-top:16px;font-size:15px}.R input{height:50px;font-size:17px}.R .btn{width:100%;height:54px;font-size:18px;margin:26px 0 14px}.lk{border:0;background:none;color:#24528F;font-weight:600;padding:10px 0;cursor:pointer;text-decoration:underline}#lmsg{min-height:22px;font-weight:600;max-width:400px}[hidden]{display:none!important}
+@media(max-width:900px){#login{grid-template-columns:1fr;align-content:start}.L{padding:26px 20px;gap:0}.L h1{font-size:28px}.L p{font-size:15px;margin-top:4px}.bl{display:none}}
+fieldset{border:0;margin:0;padding:0;min-width:0}.note{margin-top:14px;font-size:14px;color:var(--mut);max-width:90ch}
 .m select{min-width:64px;height:38px;padding:0 4px;font-size:15px}.gap{margin-top:22px}
 </style>
+<div id="login"><div class="L"><div class="bl" id="bl" aria-hidden="true"></div><div><h1>HR & Payroll</h1><p>Attendance, salary and compliance for all your sites</p></div></div>
+<div class="R" data-c="dash"><form id="f-in"><h1>Sign in</h1><p class="mut" style="margin-top:8px">Use the login given by your admin.</p><label>Email<input id="l-email" type="email" autocomplete="username" required></label><label>Password<input id="l-pass" type="password" autocomplete="current-password" required></label><button class="btn">Sign in</button><p class="mut">Forgot your password? Ask your admin to reset it.</p><button type="button" class="lk" id="to-set" hidden>First time? Create the admin login</button></form>
+<form id="f-set" hidden><h1>Create the admin login</h1><p class="mut" style="margin-top:8px">This works only once.</p><label>Your name<input id="s-name" autocomplete="name" required maxlength="80"></label><label>Email<input id="s-email" type="email" autocomplete="username" required></label><label>Setup code<input id="s-code" autocomplete="off" required></label><label>New password (at least 10 characters)<input id="s-pass" type="password" autocomplete="new-password" minlength="10" maxlength="72" required></label><label>Type the password again<input id="s-pass2" type="password" autocomplete="new-password" required></label><button class="btn">Create login</button><button type="button" class="lk" id="to-in">Back to sign in</button></form><p id="lmsg" role="alert"></p></div></div>
 <header class="top"><div class="logo" aria-hidden="true">₹</div><div class="brand" id="brand">HR & Payroll</div><span id="save" role="status"></span>
-<button id="undo" disabled>Undo</button><select id="site" aria-label="Site"></select><select id="ym" aria-label="Month"></select></header>
+<button id="undo" disabled>Undo</button><select id="site" aria-label="Site"></select><select id="ym" aria-label="Month"></select><button id="who"></button></header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <main class="stage"><section class="sheet" id="sheet"><div class="empty"><h1>Opening your payroll data</h1><p id="wait">This takes a few seconds.</p></div></section></main>
 <dialog id="dlg"></dialog><div id="toast" role="status"></div><input type="file" id="xl" accept=".xlsx,.xls,.xlsm" hidden><input type="file" id="utr" accept=".xlsx,.xls,.csv" hidden>
-<script src="payroll.js"></script><script src="app.js"></script>
+<script src="vendor/supabase.js"></script><script src="payroll.js"></script><script src="app.js"></script><script src="cloud.js"></script>
 </body></html>
