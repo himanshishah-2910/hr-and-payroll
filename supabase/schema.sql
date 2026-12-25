@@ -185,7 +185,7 @@ begin
   first:=not exists(select 1 from public.hr_users);
   if first then
     if p_role<>'admin' or not exists(select 1 from public.hr_setup) then raise exception 'NOT_ALLOWED'; end if;
-    delete from public.hr_setup;
+    delete from public.hr_setup where id=1;
   else
     select * into a from public.hr_users where id=p_actor and active and role='admin';
     if a.id is null then raise exception 'NOT_ALLOWED'; end if;
